@@ -1,0 +1,56 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        "profile": {
+          ".read": "auth !== null",
+          ".write": "auth !== null && $uid === auth.uid"
+        },
+        "customization": {
+          ".read": "auth !== null",
+          ".write": "auth !== null && $uid === auth.uid"
+        },
+        "timer": {
+          ".read": "auth !== null",
+          ".write": "auth !== null && $uid === auth.uid"
+        },
+        "schedule": {
+          ".read": "auth !== null && $uid === auth.uid",
+          ".write": "auth !== null && $uid === auth.uid"
+        },
+        "calendar": {
+          ".read": "auth !== null && $uid === auth.uid",
+          ".write": "auth !== null && $uid === auth.uid"
+        }
+      },
+      // Permite ler a lista de usuários para busca social
+      ".read": "auth !== null"
+    },
+    "posts": {
+      ".read": "auth !== null",
+      ".write": "auth !== null"
+    },
+    "following": {
+      "$uid": {
+        ".read": "auth !== null",
+        ".write": "auth !== null && $uid === auth.uid"
+      }
+    },
+    "followers": {
+      "$uid": {
+        ".read": "auth !== null",
+        ".write": "auth !== null"
+      }
+    },
+    "chats": {
+      "$chatId": {
+        ".read": "auth !== null && $chatId.contains(auth.uid)",
+        ".write": "auth !== null && $chatId.contains(auth.uid)"
+      }
+    },
+    "rooms": {
+      ".read": "auth !== null",
+      ".write": "auth !== null"
+    }
+  }
+}
